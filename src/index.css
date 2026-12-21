@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --breakpoint-lg: 56rem;
+  --font-display: 'Archivo', 'Arial Black', sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, monospace;
+  --color-ink: #050505;
+  --color-paper: #fff;
+  --color-signal: #ff1e00;
+}
+
+@keyframes letter-wave {
+  0%, 60%, 100% { transform: translateY(0); }
+  28% { transform: translateY(-.12em); }
+  43% { transform: translateY(.035em); }
+}
+
+@keyframes sticker-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-9px) rotate(3deg); }
+}
+
+@keyframes page-enter {
+  from { transform: translateX(var(--page-enter-x)); opacity: .45; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes liquid-sway {
+  0%, 100% { transform: translate(-18px, 1px); }
+  50% { transform: translate(22px, -4px); }
+}
+
+@keyframes scroll-rise {
+  from { transform: translateY(13px) scale(.97); }
+  to { transform: translateY(0) scale(1); }
+}
+
+@keyframes clock-fade {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .52; }
+}
+
+@keyframes digit-roll-in {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes digit-roll-out {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100%); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
