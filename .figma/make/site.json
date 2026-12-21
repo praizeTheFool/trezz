@@ -1,0 +1,10 @@
+{
+  "description": "A mobile-first music promo page showcasing a band’s identity, artwork, key stats, track tags, and streaming links for fans and streetwear culture enthusiasts.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
